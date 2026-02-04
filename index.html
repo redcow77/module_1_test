@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="trends-style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span>📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="domestic-market">
+                    <span>🇰🇷</span> 국내 시장
+                </a>
+                <a href="#" class="nav-item" data-page="global-market">
+                    <span>🌎</span> 해외 시장
+                </a>
+                <a href="#" class="nav-item" data-page="trends">
+                    <span>🔥</span> 트렌드
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <span>👥</span> Users
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <span>📦</span> Products
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span>⚙️</span> Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-info">
+                    <span>Admin User</span>
+                    <button class="btn-logout">Logout</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p class="stat-number">1,234</p>
+                        <span class="stat-change positive">+12%</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Revenue</h3>
+                        <p class="stat-number">$45,678</p>
+                        <span class="stat-change positive">+8%</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Orders</h3>
+                        <p class="stat-number">567</p>
+                        <span class="stat-change negative">-3%</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Products</h3>
+                        <p class="stat-number">89</p>
+                        <span class="stat-change positive">+5%</span>
+                    </div>
+                </div>
+
+                <!-- Stock Market Indices -->
+                <div class="market-section">
+                    <h2>증시 현황</h2>
+                    <div class="market-indices">
+                        <div class="market-category">
+                            <h3>🇰🇷 국내 증시</h3>
+                            <div class="indices-grid">
+                                <div class="index-card">
+                                    <div class="index-name">KOSPI</div>
+                                    <div class="index-value">2,548.67</div>
+                                    <div class="index-change positive">+32.45 (+1.29%)</div>
+                                </div>
+                                <div class="index-card">
+                                    <div class="index-name">KOSDAQ</div>
+                                    <div class="index-value">845.23</div>
+                                    <div class="index-change negative">-8.12 (-0.95%)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="market-category">
+                            <h3>🌎 해외 증시</h3>
+                            <div class="indices-grid">
+                                <div class="index-card">
+                                    <div class="index-name">S&P 500</div>
+                                    <div class="index-value">4,567.89</div>
+                                    <div class="index-change positive">+12.34 (+0.27%)</div>
+                                </div>
+                                <div class="index-card">
+                                    <div class="index-name">NASDAQ</div>
+                                    <div class="index-value">14,234.56</div>
+                                    <div class="index-change positive">+45.67 (+0.32%)</div>
+                                </div>
+                                <div class="index-card">
+                                    <div class="index-name">Nikkei 225</div>
+                                    <div class="index-value">33,456.78</div>
+                                    <div class="index-change negative">-123.45 (-0.37%)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stock News -->
+                <div class="news-section">
+                    <h2>📰 주요 이슈</h2>
+                    <div class="news-list">
+                        <div class="news-item" data-summary="삼성전자가 3나노 공정 기반의 차세대 반도체 기술 개발에 성공했다고 발표했습니다. 이번 기술은 기존 대비 성능은 30% 향상되고 전력 소비는 50% 감소한 것으로 알려졌습니다. 삼성전자 주가는 발표 이후 8.5% 상승했으며, 관련 협력사들도 동반 상승세를 보이고 있습니다.">
+                            <span class="news-badge hot">HOT</span>
+                            <div class="news-content">
+                                <div class="news-title">삼성전자, 차세대 반도체 기술 개발 성공</div>
+                                <div class="news-meta">30분 전 · 전자</div>
+                            </div>
+                            <button class="news-detail-btn">상세보기</button>
+                        </div>
+                        <div class="news-item" data-summary="미국 연방준비제도가 기준금리를 현행 5.25~5.50%로 동결하기로 결정했습니다. 제롬 파월 의장은 인플레이션이 목표치인 2%로 안정적으로 하락하고 있다고 평가했으며, 향후 경제 지표를 면밀히 관찰하며 통화정책을 결정할 것이라고 밝혔습니다. 금리 동결 결정에 시장은 긍정적으로 반응하며 주요 지수가 상승했습니다.">
+                            <span class="news-badge">NEW</span>
+                            <div class="news-content">
+                                <div class="news-title">미국 연준, 금리 동결 결정... 시장 안도</div>
+                                <div class="news-meta">1시간 전 · 경제</div>
+                            </div>
+                            <button class="news-detail-btn">상세보기</button>
+                        </div>
+                        <div class="news-item" data-summary="전기차 시장의 급성장으로 2차전지 수요가 폭발적으로 증가하고 있습니다. 글로벌 2차전지 시장 규모는 2025년 2000억 달러에 달할 것으로 전망됩니다. 국내 배터리 3사(LG에너지솔루션, SK온, 삼성SDI)는 북미와 유럽에서 대규모 공장 증설을 진행 중이며, 관련주들이 일제히 강세를 보이고 있습니다.">
+                            <span class="news-badge">NEW</span>
+                            <div class="news-content">
+                                <div class="news-title">배터리 관련주 강세, 2차전지 수요 급증</div>
+                                <div class="news-meta">2시간 전 · 산업</div>
+                            </div>
+                            <button class="news-detail-btn">상세보기</button>
+                        </div>
+                        <div class="news-item" data-summary="중국 정부의 부동산 시장 부양책이 효과를 보이면서 주요 도시의 부동산 거래량이 회복세를 보이고 있습니다. 베이징과 상하이의 주택 거래량은 전월 대비 25% 증가했으며, 주택 가격도 소폭 반등했습니다. 이에 따라 중국 부동산 개발사 관련주와 건설주들이 주목받고 있습니다.">
+                            <div class="news-content">
+                                <div class="news-title">중국 부동산 시장 회복 조짐... 관련주 주목</div>
+                                <div class="news-meta">3시간 전 · 부동산</div>
+                            </div>
+                            <button class="news-detail-btn">상세보기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exchange Rates, Commodities, Crypto -->
+                <div class="market-info-grid">
+                    <!-- Exchange Rates -->
+                    <div class="info-card">
+                        <h2>💱 환율</h2>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span class="currency-flag">🇺🇸</span>
+                                    <span>USD/KRW</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">1,325.50</span>
+                                    <span class="info-change positive">+5.30</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span class="currency-flag">🇪🇺</span>
+                                    <span>EUR/KRW</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">1,445.80</span>
+                                    <span class="info-change negative">-3.20</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span class="currency-flag">🇯🇵</span>
+                                    <span>JPY(100)/KRW</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">895.40</span>
+                                    <span class="info-change positive">+2.10</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span class="currency-flag">🇨🇳</span>
+                                    <span>CNY/KRW</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">182.60</span>
+                                    <span class="info-change negative">-0.80</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Commodities -->
+                    <div class="info-card">
+                        <h2>🛢️ 원자재</h2>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span>🛢️ WTI 원유</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">$78.45</span>
+                                    <span class="info-change positive">+1.23</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span>⚡ 브렌트유</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">$82.30</span>
+                                    <span class="info-change positive">+0.95</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span>🥇 금</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">$2,045.60</span>
+                                    <span class="info-change negative">-8.40</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span>🥈 은</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">$24.78</span>
+                                    <span class="info-change positive">+0.32</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cryptocurrency -->
+                    <div class="info-card">
+                        <h2>₿ 코인 마켓</h2>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span>₿ Bitcoin</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">$43,256.78</span>
+                                    <span class="info-change positive">+2.45%</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span>Ξ Ethereum</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">$2,287.34</span>
+                                    <span class="info-change positive">+3.12%</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span>◎ Ripple</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">$0.5678</span>
+                                    <span class="info-change negative">-1.23%</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <span>🐕 Dogecoin</span>
+                                </div>
+                                <div class="info-value-group">
+                                    <span class="info-value">$0.0823</span>
+                                    <span class="info-change positive">+5.67%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Gainers & Losers -->
+                <div class="stocks-section">
+                    <div class="stock-table-container">
+                        <h2>📈 급등 TOP 10</h2>
+                        <table class="stock-table">
+                            <thead>
+                                <tr>
+                                    <th>순위</th>
+                                    <th>종목명</th>
+                                    <th>현재가</th>
+                                    <th>등락률</th>
+                                    <th>거래량</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-gainers">
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>에코프로</strong></td>
+                                    <td>125,600</td>
+                                    <td class="change-positive">+29.98%</td>
+                                    <td>2,456,789</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>포스코퓨처엠</strong></td>
+                                    <td>89,400</td>
+                                    <td class="change-positive">+24.56%</td>
+                                    <td>1,234,567</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>LG에너지솔루션</strong></td>
+                                    <td>456,000</td>
+                                    <td class="change-positive">+18.23%</td>
+                                    <td>987,654</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>한화솔루션</strong></td>
+                                    <td>34,500</td>
+                                    <td class="change-positive">+15.67%</td>
+                                    <td>3,456,789</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>SK이노베이션</strong></td>
+                                    <td>156,700</td>
+                                    <td class="change-positive">+12.34%</td>
+                                    <td>876,543</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="stock-table-container">
+                        <h2>📉 급락 TOP 10</h2>
+                        <table class="stock-table">
+                            <thead>
+                                <tr>
+                                    <th>순위</th>
+                                    <th>종목명</th>
+                                    <th>현재가</th>
+                                    <th>등락률</th>
+                                    <th>거래량</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-losers">
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>카카오</strong></td>
+                                    <td>42,300</td>
+                                    <td class="change-negative">-15.67%</td>
+                                    <td>5,678,901</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>네이버</strong></td>
+                                    <td>198,500</td>
+                                    <td class="change-negative">-12.34%</td>
+                                    <td>2,345,678</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>삼성바이오로직스</strong></td>
+                                    <td>789,000</td>
+                                    <td class="change-negative">-9.87%</td>
+                                    <td>234,567</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>셀트리온</strong></td>
+                                    <td>156,800</td>
+                                    <td class="change-negative">-8.45%</td>
+                                    <td>1,456,789</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>현대차</strong></td>
+                                    <td>187,500</td>
+                                    <td class="change-negative">-7.23%</td>
+                                    <td>987,654</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Domestic Market Page -->
+            <div id="domestic-market-page" class="page">
+                <!-- Market Overview Stats -->
+                <div class="market-overview">
+                    <div class="overview-card">
+                        <div class="overview-icon">🔥</div>
+                        <div class="overview-content">
+                            <div class="overview-label">실시간 검색 1위</div>
+                            <div class="overview-value">삼성전자</div>
+                            <div class="overview-change">+2,456건 언급</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">📈</div>
+                        <div class="overview-content">
+                            <div class="overview-label">가장 많이 매수된 종목</div>
+                            <div class="overview-value">에코프로</div>
+                            <div class="overview-change">거래량 +345%</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">💬</div>
+                        <div class="overview-content">
+                            <div class="overview-label">총 언급량</div>
+                            <div class="overview-value">45,678건</div>
+                            <div class="overview-change">전일 대비 +23%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending Stocks Section -->
+                <div class="trending-section">
+                    <h2>🔥 실시간 트렌딩 종목</h2>
+                    <div class="trending-grid">
+                        <div class="trending-stock-card" data-stock="삼성전자">
+                            <div class="trending-rank">1</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="삼성전자">삼성전자</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">72,500원</span>
+                                    <span class="trending-percent positive">+3.2%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 2,456건 언급</span>
+                                    <span class="sentiment-positive">긍정 85%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#반도체</span>
+                                    <span class="tag">#AI칩</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-samsung" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card" data-stock="에코프로">
+                            <div class="trending-rank">2</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="에코프로">에코프로</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">125,600원</span>
+                                    <span class="trending-percent positive">+8.5%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 1,987건 언급</span>
+                                    <span class="sentiment-positive">긍정 92%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#2차전지</span>
+                                    <span class="tag">#친환경</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-ecopro" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card" data-stock="카카오">
+                            <div class="trending-rank">3</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="카카오">카카오</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">42,300원</span>
+                                    <span class="trending-percent negative">-2.1%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 1,654건 언급</span>
+                                    <span class="sentiment-negative">긍정 35%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#플랫폼</span>
+                                    <span class="tag">#메신저</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-kakao" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card" data-stock="LG에너지솔루션">
+                            <div class="trending-rank">4</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="LG에너지솔루션">LG에너지솔루션</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">456,000원</span>
+                                    <span class="trending-percent positive">+5.4%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 1,432건 언급</span>
+                                    <span class="sentiment-positive">긍정 88%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#배터리</span>
+                                    <span class="tag">#전기차</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-lg" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card" data-stock="네이버">
+                            <div class="trending-rank">5</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="네이버">네이버</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">198,500원</span>
+                                    <span class="trending-percent positive">+1.8%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 1,245건 언급</span>
+                                    <span class="sentiment-positive">긍정 72%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#IT</span>
+                                    <span class="tag">#AI</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-naver" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card" data-stock="현대차">
+                            <div class="trending-rank">6</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="현대차">현대차</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">187,500원</span>
+                                    <span class="trending-percent negative">-1.2%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 1,123건 언급</span>
+                                    <span class="sentiment-neutral">긍정 58%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#자동차</span>
+                                    <span class="tag">#전기차</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-hyundai" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sector Performance -->
+                <div class="sector-performance">
+                    <h2>📊 업종별 인기도</h2>
+                    <div class="sector-bars">
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🔋 2차전지</span>
+                                <span class="sector-mentions">8,234건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 95%;" data-sector="battery"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>💻 반도체</span>
+                                <span class="sector-mentions">7,456건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 85%;" data-sector="semiconductor"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🏭 화학</span>
+                                <span class="sector-mentions">5,123건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 60%;" data-sector="chemical"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🚗 자동차</span>
+                                <span class="sector-mentions">4,567건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 52%;" data-sector="auto"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>📱 IT</span>
+                                <span class="sector-mentions">3,890건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 45%;" data-sector="it"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🏦 금융</span>
+                                <span class="sector-mentions">2,345건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 27%;" data-sector="finance"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Popular Keywords -->
+                <div class="keywords-section">
+                    <h2>🔍 인기 키워드</h2>
+                    <div class="keywords-cloud">
+                        <span class="keyword size-xl">반도체</span>
+                        <span class="keyword size-l">2차전지</span>
+                        <span class="keyword size-m">AI</span>
+                        <span class="keyword size-xl">전기차</span>
+                        <span class="keyword size-l">배터리</span>
+                        <span class="keyword size-s">메타버스</span>
+                        <span class="keyword size-m">친환경</span>
+                        <span class="keyword size-l">바이오</span>
+                        <span class="keyword size-s">5G</span>
+                        <span class="keyword size-m">클라우드</span>
+                        <span class="keyword size-l">자율주행</span>
+                        <span class="keyword size-s">NFT</span>
+                        <span class="keyword size-m">수소</span>
+                        <span class="keyword size-s">로봇</span>
+                        <span class="keyword size-m">플랫폼</span>
+                    </div>
+                </div>
+
+                <!-- Real-time Discussions -->
+                <div class="discussions-section">
+                    <h2>💬 실시간 토론</h2>
+                    <div class="discussion-list">
+                        <div class="discussion-item">
+                            <div class="discussion-header">
+                                <span class="discussion-stock">삼성전자</span>
+                                <span class="discussion-time">2분 전</span>
+                            </div>
+                            <div class="discussion-content">
+                                "AI 반도체 시장에서 엔비디아와 경쟁 가능할까? 3나노 공정 기술 개발 성공으로 기대감이 높아지고 있음"
+                            </div>
+                            <div class="discussion-stats">
+                                <span>👍 234</span>
+                                <span>💬 89</span>
+                            </div>
+                        </div>
+                        <div class="discussion-item">
+                            <div class="discussion-header">
+                                <span class="discussion-stock">에코프로</span>
+                                <span class="discussion-time">5분 전</span>
+                            </div>
+                            <div class="discussion-content">
+                                "북미 배터리 공장 증설 발표 이후 주가 급등. 장기 투자 관점에서 매수 타이밍인가?"
+                            </div>
+                            <div class="discussion-stats">
+                                <span>👍 187</span>
+                                <span>💬 56</span>
+                            </div>
+                        </div>
+                        <div class="discussion-item">
+                            <div class="discussion-header">
+                                <span class="discussion-stock">카카오</span>
+                                <span class="discussion-time">8분 전</span>
+                            </div>
+                            <div class="discussion-content">
+                                "규제 이슈로 단기 조정 불가피. 하지만 근본적인 사업 모델은 견조하다고 봄"
+                            </div>
+                            <div class="discussion-stats">
+                                <span>👍 156</span>
+                                <span>💬 112</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Market Page -->
+            <div id="global-market-page" class="page">
+                <!-- Market Overview Stats -->
+                <div class="market-overview">
+                    <div class="overview-card">
+                        <div class="overview-icon">🔥</div>
+                        <div class="overview-content">
+                            <div class="overview-label">실시간 검색 1위</div>
+                            <div class="overview-value">Tesla</div>
+                            <div class="overview-change">+3,456건 언급</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">📈</div>
+                        <div class="overview-content">
+                            <div class="overview-label">가장 많이 매수된 종목</div>
+                            <div class="overview-value">NVIDIA</div>
+                            <div class="overview-change">거래량 +428%</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">💬</div>
+                        <div class="overview-content">
+                            <div class="overview-label">총 언급량</div>
+                            <div class="overview-value">67,890건</div>
+                            <div class="overview-change">전일 대비 +31%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trending Global Stocks Section -->
+                <div class="trending-section">
+                    <h2>🔥 글로벌 트렌딩 종목</h2>
+                    <div class="trending-grid">
+                        <div class="trending-stock-card global" data-stock="Tesla">
+                            <div class="trending-rank">1</div>
+                            <div class="market-flag">🇺🇸</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="Tesla Inc.">Tesla Inc.</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">$242.50</span>
+                                    <span class="trending-percent positive">+4.8%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 3,456건 언급</span>
+                                    <span class="sentiment-positive">긍정 89%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#EV</span>
+                                    <span class="tag">#자율주행</span>
+                                    <span class="tag">#AI</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-tesla" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card global" data-stock="NVIDIA">
+                            <div class="trending-rank">2</div>
+                            <div class="market-flag">🇺🇸</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="NVIDIA Corp.">NVIDIA Corp.</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">$487.30</span>
+                                    <span class="trending-percent positive">+6.2%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 2,987건 언급</span>
+                                    <span class="sentiment-positive">긍정 94%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#AI칩</span>
+                                    <span class="tag">#GPU</span>
+                                    <span class="tag">#반도체</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-nvidia" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card global" data-stock="Apple">
+                            <div class="trending-rank">3</div>
+                            <div class="market-flag">🇺🇸</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="Apple Inc.">Apple Inc.</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">$178.45</span>
+                                    <span class="trending-percent positive">+1.9%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 2,345건 언급</span>
+                                    <span class="sentiment-positive">긍정 78%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#iPhone</span>
+                                    <span class="tag">#Vision Pro</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-apple" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card global" data-stock="Alibaba">
+                            <div class="trending-rank">4</div>
+                            <div class="market-flag">🇨🇳</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="Alibaba Group">Alibaba Group</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">$78.90</span>
+                                    <span class="trending-percent negative">-2.3%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 1,876건 언급</span>
+                                    <span class="sentiment-neutral">긍정 52%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#전자상거래</span>
+                                    <span class="tag">#클라우드</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-alibaba" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card global" data-stock="Microsoft">
+                            <div class="trending-rank">5</div>
+                            <div class="market-flag">🇺🇸</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="Microsoft Corp.">Microsoft Corp.</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">$378.20</span>
+                                    <span class="trending-percent positive">+2.7%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 1,654건 언급</span>
+                                    <span class="sentiment-positive">긍정 81%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#AI</span>
+                                    <span class="tag">#클라우드</span>
+                                    <span class="tag">#Azure</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-microsoft" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="trending-stock-card global" data-stock="Toyota">
+                            <div class="trending-rank">6</div>
+                            <div class="market-flag">🇯🇵</div>
+                            <div class="trending-info">
+                                <h3><a href="#" class="stock-link" data-company="Toyota Motor">Toyota Motor</a></h3>
+                                <div class="trending-stats">
+                                    <span class="trending-price">¥2,456</span>
+                                    <span class="trending-percent positive">+3.1%</span>
+                                </div>
+                                <div class="trending-mentions">
+                                    <span>💬 1,234건 언급</span>
+                                    <span class="sentiment-positive">긍정 75%</span>
+                                </div>
+                                <div class="trending-tags">
+                                    <span class="tag">#자동차</span>
+                                    <span class="tag">#하이브리드</span>
+                                </div>
+                            </div>
+                            <div class="trending-chart">
+                                <canvas id="chart-toyota" width="120" height="60"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regional Performance -->
+                <div class="sector-performance">
+                    <h2>🌍 지역별 시장 동향</h2>
+                    <div class="sector-bars">
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🇺🇸 미국 (US)</span>
+                                <span class="sector-mentions">34,567건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 95%;" data-sector="us"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🇨🇳 중국 (China)</span>
+                                <span class="sector-mentions">18,234건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 65%;" data-sector="china"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🇪🇺 유럽 (Europe)</span>
+                                <span class="sector-mentions">12,456건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 48%;" data-sector="europe"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🇯🇵 일본 (Japan)</span>
+                                <span class="sector-mentions">8,901건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 38%;" data-sector="japan"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🌏 기타 아시아</span>
+                                <span class="sector-mentions">5,678건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 28%;" data-sector="asia"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Sector Performance -->
+                <div class="sector-performance">
+                    <h2>📊 글로벌 업종별 인기도</h2>
+                    <div class="sector-bars">
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🤖 AI/Technology</span>
+                                <span class="sector-mentions">15,678건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 92%;" data-sector="ai"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>⚡ 전기차/친환경</span>
+                                <span class="sector-mentions">12,345건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 78%;" data-sector="ev"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>💊 바이오/헬스케어</span>
+                                <span class="sector-mentions">8,234건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 55%;" data-sector="biotech"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>☁️ 클라우드/SaaS</span>
+                                <span class="sector-mentions">7,890건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 52%;" data-sector="cloud"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>🎮 게임/엔터테인먼트</span>
+                                <span class="sector-mentions">6,123건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 42%;" data-sector="gaming"></div>
+                            </div>
+                        </div>
+                        <div class="sector-bar-item">
+                            <div class="sector-label">
+                                <span>⚡ 에너지</span>
+                                <span class="sector-mentions">4,567건</span>
+                            </div>
+                            <div class="sector-bar-container">
+                                <div class="sector-bar" style="width: 32%;" data-sector="energy"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Popular Keywords -->
+                <div class="keywords-section">
+                    <h2>🔍 글로벌 인기 키워드</h2>
+                    <div class="keywords-cloud">
+                        <span class="keyword size-xl">AI</span>
+                        <span class="keyword size-xl">ChatGPT</span>
+                        <span class="keyword size-l">Electric Vehicle</span>
+                        <span class="keyword size-l">Metaverse</span>
+                        <span class="keyword size-m">Blockchain</span>
+                        <span class="keyword size-xl">NVIDIA</span>
+                        <span class="keyword size-m">5G</span>
+                        <span class="keyword size-l">Cloud Computing</span>
+                        <span class="keyword size-s">Quantum</span>
+                        <span class="keyword size-m">Robotics</span>
+                        <span class="keyword size-l">Autonomous</span>
+                        <span class="keyword size-s">VR/AR</span>
+                        <span class="keyword size-m">Cybersecurity</span>
+                        <span class="keyword size-s">IoT</span>
+                        <span class="keyword size-m">FinTech</span>
+                    </div>
+                </div>
+
+                <!-- Real-time Discussions -->
+                <div class="discussions-section">
+                    <h2>💬 글로벌 실시간 토론</h2>
+                    <div class="discussion-list">
+                        <div class="discussion-item">
+                            <div class="discussion-header">
+                                <span class="discussion-stock">🇺🇸 Tesla</span>
+                                <span class="discussion-time">3분 전</span>
+                            </div>
+                            <div class="discussion-content">
+                                "Tesla's FSD (Full Self-Driving) technology is advancing rapidly. With the latest AI chip, autonomous driving seems closer than ever."
+                            </div>
+                            <div class="discussion-stats">
+                                <span>👍 456</span>
+                                <span>💬 123</span>
+                            </div>
+                        </div>
+                        <div class="discussion-item">
+                            <div class="discussion-header">
+                                <span class="discussion-stock">🇺🇸 NVIDIA</span>
+                                <span class="discussion-time">7분 전</span>
+                            </div>
+                            <div class="discussion-content">
+                                "NVIDIA의 새로운 H100 GPU가 AI 시장을 장악하고 있다. 경쟁사 대비 압도적인 성능 우위를 보여주고 있음"
+                            </div>
+                            <div class="discussion-stats">
+                                <span>👍 389</span>
+                                <span>💬 87</span>
+                            </div>
+                        </div>
+                        <div class="discussion-item">
+                            <div class="discussion-header">
+                                <span class="discussion-stock">🇨🇳 Alibaba</span>
+                                <span class="discussion-time">12분 전</span>
+                            </div>
+                            <div class="discussion-content">
+                                "중국 정부의 규제 완화로 알리바바가 반등 가능성. 클라우드 사업 성장세에 주목할 필요가 있음"
+                            </div>
+                            <div class="discussion-stats">
+                                <span>👍 267</span>
+                                <span>💬 94</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trends Page -->
+            <div id="trends-page" class="page">
+                <!-- Trend Header -->
+                <div class="trend-header">
+                    <h2>🔥 글로벌 마켓 트렌드</h2>
+                    <p class="trend-subtitle">실시간 검색 트렌드와 섹터별 대형주 분석</p>
+                </div>
+
+                <!-- Trending Topics -->
+                <div class="trending-topics-section">
+                    <h3>📈 지금 뜨고 있는 키워드</h3>
+                    <div class="trending-topics-grid">
+                        <div class="topic-card hot">
+                            <div class="topic-icon">🔥</div>
+                            <div class="topic-info">
+                                <h4>AI & ChatGPT</h4>
+                                <span class="topic-growth">+385%</span>
+                                <div class="topic-sparkline">
+                                    <canvas id="spark-ai" width="100" height="30"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-icon">⚡</div>
+                            <div class="topic-info">
+                                <h4>전기차</h4>
+                                <span class="topic-growth">+142%</span>
+                                <div class="topic-sparkline">
+                                    <canvas id="spark-ev" width="100" height="30"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-icon">💊</div>
+                            <div class="topic-info">
+                                <h4>바이오테크</h4>
+                                <span class="topic-growth">+98%</span>
+                                <div class="topic-sparkline">
+                                    <canvas id="spark-bio" width="100" height="30"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-icon">🔋</div>
+                            <div class="topic-info">
+                                <h4>배터리</h4>
+                                <span class="topic-growth">+167%</span>
+                                <div class="topic-sparkline">
+                                    <canvas id="spark-battery" width="100" height="30"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sector Analysis -->
+                <div class="sector-analysis-section">
+                    <h3>📊 섹터별 대형주 분석</h3>
+
+                    <!-- Technology Sector -->
+                    <div class="sector-detail-card">
+                        <div class="sector-detail-header">
+                            <div class="sector-detail-title">
+                                <span class="sector-icon">💻</span>
+                                <h4>기술 (Technology)</h4>
+                            </div>
+                            <div class="sector-performance positive">
+                                <span>+4.2%</span>
+                                <span class="sector-label">섹터 평균</span>
+                            </div>
+                        </div>
+                        <div class="sector-trend-chart">
+                            <canvas id="sector-chart-tech" width="800" height="200"></canvas>
+                        </div>
+                        <div class="sector-stocks-grid">
+                            <div class="sector-stock-item">
+                                <a href="#" class="stock-link" data-company="Apple Inc.">
+                                    <div class="stock-item-name">Apple Inc.</div>
+                                    <div class="stock-item-ticker">AAPL</div>
+                                </a>
+                                <div class="stock-item-price">$178.45</div>
+                                <div class="stock-item-change positive">+1.9%</div>
+                            </div>
+                            <div class="sector-stock-item">
+                                <a href="#" class="stock-link" data-company="Microsoft Corp.">
+                                    <div class="stock-item-name">Microsoft</div>
+                                    <div class="stock-item-ticker">MSFT</div>
+                                </a>
+                                <div class="stock-item-price">$378.20</div>
+                                <div class="stock-item-change positive">+2.7%</div>
+                            </div>
+                            <div class="sector-stock-item">
+                                <a href="#" class="stock-link" data-company="NVIDIA Corp.">
+                                    <div class="stock-item-name">NVIDIA</div>
+                                    <div class="stock-item-ticker">NVDA</div>
+                                </a>
+                                <div class="stock-item-price">$487.30</div>
+                                <div class="stock-item-change positive">+6.2%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Automotive Sector -->
+                    <div class="sector-detail-card">
+                        <div class="sector-detail-header">
+                            <div class="sector-detail-title">
+                                <span class="sector-icon">🚗</span>
+                                <h4>자동차 (Automotive)</h4>
+                            </div>
+                            <div class="sector-performance positive">
+                                <span>+3.8%</span>
+                                <span class="sector-label">섹터 평균</span>
+                            </div>
+                        </div>
+                        <div class="sector-trend-chart">
+                            <canvas id="sector-chart-auto" width="800" height="200"></canvas>
+                        </div>
+                        <div class="sector-stocks-grid">
+                            <div class="sector-stock-item">
+                                <a href="#" class="stock-link" data-company="Tesla Inc.">
+                                    <div class="stock-item-name">Tesla</div>
+                                    <div class="stock-item-ticker">TSLA</div>
+                                </a>
+                                <div class="stock-item-price">$242.50</div>
+                                <div class="stock-item-change positive">+4.8%</div>
+                            </div>
+                            <div class="sector-stock-item">
+                                <a href="#" class="stock-link" data-company="Toyota Motor">
+                                    <div class="stock-item-name">Toyota</div>
+                                    <div class="stock-item-ticker">TM</div>
+                                </a>
+                                <div class="stock-item-price">¥2,456</div>
+                                <div class="stock-item-change positive">+3.1%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- E-commerce Sector -->
+                    <div class="sector-detail-card">
+                        <div class="sector-detail-header">
+                            <div class="sector-detail-title">
+                                <span class="sector-icon">🛒</span>
+                                <h4>전자상거래 (E-commerce)</h4>
+                            </div>
+                            <div class="sector-performance negative">
+                                <span>-1.2%</span>
+                                <span class="sector-label">섹터 평균</span>
+                            </div>
+                        </div>
+                        <div class="sector-trend-chart">
+                            <canvas id="sector-chart-ecom" width="800" height="200"></canvas>
+                        </div>
+                        <div class="sector-stocks-grid">
+                            <div class="sector-stock-item">
+                                <a href="#" class="stock-link" data-company="Alibaba Group">
+                                    <div class="stock-item-name">Alibaba</div>
+                                    <div class="stock-item-ticker">BABA</div>
+                                </a>
+                                <div class="stock-item-price">$78.90</div>
+                                <div class="stock-item-change negative">-2.3%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Battery Sector -->
+                    <div class="sector-detail-card">
+                        <div class="sector-detail-header">
+                            <div class="sector-detail-title">
+                                <span class="sector-icon">🔋</span>
+                                <h4>배터리/2차전지 (Battery)</h4>
+                            </div>
+                            <div class="sector-performance positive">
+                                <span>+7.5%</span>
+                                <span class="sector-label">섹터 평균</span>
+                            </div>
+                        </div>
+                        <div class="sector-trend-chart">
+                            <canvas id="sector-chart-battery" width="800" height="200"></canvas>
+                        </div>
+                        <div class="sector-stocks-grid">
+                            <div class="sector-stock-item">
+                                <a href="#" class="stock-link" data-company="LG에너지솔루션">
+                                    <div class="stock-item-name">LG에너지솔루션</div>
+                                    <div class="stock-item-ticker">373220.KS</div>
+                                </a>
+                                <div class="stock-item-price">456,000원</div>
+                                <div class="stock-item-change positive">+5.4%</div>
+                            </div>
+                            <div class="sector-stock-item">
+                                <a href="#" class="stock-link" data-company="에코프로">
+                                    <div class="stock-item-name">에코프로</div>
+                                    <div class="stock-item-ticker">086520.KQ</div>
+                                </a>
+                                <div class="stock-item-price">125,600원</div>
+                                <div class="stock-item-change positive">+8.5%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend Comparison -->
+                <div class="trend-comparison-section">
+                    <h3>📉 섹터 트렌드 비교 (30일)</h3>
+                    <div class="trend-comparison-chart">
+                        <canvas id="trend-comparison-chart" width="900" height="400"></canvas>
+                    </div>
+                    <div class="trend-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #3498db;"></span>
+                            <span>기술</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #e74c3c;"></span>
+                            <span>자동차</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #2ecc71;"></span>
+                            <span>배터리</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #f39c12;"></span>
+                            <span>전자상거래</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend Insights -->
+                <div class="trend-insights-section">
+                    <h3>💡 트렌드 인사이트</h3>
+                    <div class="insights-grid">
+                        <div class="insight-card">
+                            <div class="insight-icon">🚀</div>
+                            <h4>급상승 섹터</h4>
+                            <p>배터리/2차전지 섹터가 전기차 수요 증가로 <strong>+7.5%</strong> 상승</p>
+                            <div class="insight-stocks">
+                                관련주: LG에너지솔루션, 에코프로, 포스코퓨처엠
+                            </div>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-icon">🔥</div>
+                            <h4>핫 이슈</h4>
+                            <p>AI 기술 관련 검색량이 <strong>385% 급증</strong>하며 관련주 강세</p>
+                            <div class="insight-stocks">
+                                관련주: NVIDIA, Microsoft, OpenAI
+                            </div>
+                        </div>
+                        <div class="insight-card warning">
+                            <div class="insight-icon">⚠️</div>
+                            <h4>주의 필요</h4>
+                            <p>전자상거래 섹터 규제 우려로 <strong>-1.2%</strong> 하락</p>
+                            <div class="insight-stocks">
+                                관련주: Alibaba, Amazon, Shopify
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Page -->
+            <div id="users-page" class="page">
+                <div class="page-header">
+                    <button class="btn-primary" id="add-user-btn">Add User</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <tr>
+                            <td>1</td>
+                            <td>John Doe</td>
+                            <td>john@example.com</td>
+                            <td><span class="badge">Admin</span></td>
+                            <td>
+                                <button class="btn-small btn-edit">Edit</button>
+                                <button class="btn-small btn-delete">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Jane Smith</td>
+                            <td>jane@example.com</td>
+                            <td><span class="badge">User</span></td>
+                            <td>
+                                <button class="btn-small btn-edit">Edit</button>
+                                <button class="btn-small btn-delete">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Products Page -->
+            <div id="products-page" class="page">
+                <div class="page-header">
+                    <button class="btn-primary" id="add-product-btn">Add Product</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body">
+                        <tr>
+                            <td>1</td>
+                            <td>Product A</td>
+                            <td>$29.99</td>
+                            <td>150</td>
+                            <td>
+                                <button class="btn-small btn-edit">Edit</button>
+                                <button class="btn-small btn-delete">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Product B</td>
+                            <td>$49.99</td>
+                            <td>85</td>
+                            <td>
+                                <button class="btn-small btn-edit">Edit</button>
+                                <button class="btn-small btn-delete">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page">
+                <div class="settings-section">
+                    <h2>General Settings</h2>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label for="site-name">Site Name</label>
+                            <input type="text" id="site-name" value="My Admin Panel">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Admin Email</label>
+                            <input type="email" id="email" value="admin@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="timezone">Timezone</label>
+                            <select id="timezone">
+                                <option>UTC</option>
+                                <option selected>Asia/Seoul</option>
+                                <option>America/New_York</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Settings</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- News Detail Modal -->
+    <div id="news-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">뉴스 상세</h2>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="modal-summary"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Detail Modal -->
+    <div id="company-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="company-modal-title">회사 정보</h2>
+                <span class="company-modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="company-loading" class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>데이터를 불러오는 중...</p>
+                </div>
+                <div id="company-content" style="display: none;">
+                    <!-- Company Profile -->
+                    <div class="company-profile">
+                        <div class="company-header">
+                            <img id="company-logo" src="" alt="Company Logo" class="company-logo">
+                            <div class="company-info">
+                                <h3 id="company-name"></h3>
+                                <p id="company-ticker" class="company-ticker"></p>
+                                <p id="company-industry" class="company-industry"></p>
+                            </div>
+                        </div>
+                        <div class="company-description">
+                            <p id="company-desc"></p>
+                        </div>
+                    </div>
+
+                    <!-- Stock Quote -->
+                    <div class="stock-quote-section">
+                        <h3>📊 주가 정보</h3>
+                        <div class="quote-grid">
+                            <div class="quote-item">
+                                <span class="quote-label">현재가</span>
+                                <span id="quote-current" class="quote-value"></span>
+                            </div>
+                            <div class="quote-item">
+                                <span class="quote-label">변동</span>
+                                <span id="quote-change" class="quote-value"></span>
+                            </div>
+                            <div class="quote-item">
+                                <span class="quote-label">변동률</span>
+                                <span id="quote-change-percent" class="quote-value"></span>
+                            </div>
+                            <div class="quote-item">
+                                <span class="quote-label">시가</span>
+                                <span id="quote-open" class="quote-value"></span>
+                            </div>
+                            <div class="quote-item">
+                                <span class="quote-label">고가</span>
+                                <span id="quote-high" class="quote-value"></span>
+                            </div>
+                            <div class="quote-item">
+                                <span class="quote-label">저가</span>
+                                <span id="quote-low" class="quote-value"></span>
+                            </div>
+                            <div class="quote-item">
+                                <span class="quote-label">전일종가</span>
+                                <span id="quote-prev-close" class="quote-value"></span>
+                            </div>
+                            <div class="quote-item">
+                                <span class="quote-label">시가총액</span>
+                                <span id="quote-market-cap" class="quote-value"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company News -->
+                    <div class="company-news-section">
+                        <h3>📰 최근 뉴스</h3>
+                        <div id="company-news-list" class="company-news-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="api-config.js"></script>
+    <script src="api-service.js"></script>
+    <script src="trends.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
